@@ -1,0 +1,17 @@
+{
+  "name": "@nexturn/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@nexturn/core": "workspace:*",
+    "bullmq": "6.9.8",
+    "ioredis": "6.2.0"
+  }
+}

@@ -9,12 +9,25 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "turbo lint",
-    "typecheck": "turbo typecheck",
-    "test": "turbo test"
+    "lint": "eslint playwright.config.ts eslint.config.mjs --max-warnings=0 && turbo lint",
+    "typecheck": "turbo typecheck && tsc --noEmit --project tsconfig.tools.json",
+    "test": "turbo test",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @nexturn/db db:generate",
+    "db:migrate": "pnpm --filter @nexturn/db db:migrate",
+    "db:seed": "pnpm --filter @nexturn/db db:seed"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "tsx": "4.23.18",
     "turbo": "2.11.18",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   }
 }
