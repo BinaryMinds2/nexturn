@@ -6,8 +6,33 @@
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "passThroughEnv": [
+        "APP_URL",
+        "DATABASE_URL",
+        "REDIS_URL",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_DB",
+        "BETTER_AUTH_URL",
+        "BETTER_AUTH_SECRET",
+        "RESEND_API_KEY",
+        "EMAIL_FROM",
+        "PORT"
+      ]
+    },
+    "worker": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["DATABASE_URL", "REDIS_URL", "BETTER_AUTH_SECRET"]
+    },
+    "job:test": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL", "REDIS_URL", "BETTER_AUTH_SECRET"]
     },
     "lint": {
       "dependsOn": ["^lint"]

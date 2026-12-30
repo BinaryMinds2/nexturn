@@ -13,6 +13,8 @@
     "typecheck": "turbo typecheck && tsc --noEmit --project tsconfig.tools.json",
     "test": "turbo test",
     "test:e2e": "playwright test",
+    "worker": "turbo run worker --filter=@nexturn/worker",
+    "worker:test": "turbo run job:test --filter=@nexturn/worker",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:generate": "pnpm --filter @nexturn/db db:generate",

@@ -7,11 +7,17 @@
     "build": "tsc -p tsconfig.json",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests --exclude **/dist/**",
+    "worker": "tsx src/index.ts",
+    "job:test": "tsx src/enqueue-test-job.ts"
   },
   "dependencies": {
     "@nexturn/core": "workspace:*",
+    "@nexturn/config": "workspace:*",
     "bullmq": "6.9.8",
     "ioredis": "6.2.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.18"
   }
 }
