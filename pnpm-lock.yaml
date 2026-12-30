@@ -309,6 +309,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@nexturn/config':
+        specifier: workspace:*
+        version: link:../config
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)

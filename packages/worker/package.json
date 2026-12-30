@@ -8,8 +8,8 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run --passWithNoTests --exclude **/dist/**",
-    "worker": "tsx src/index.ts",
-    "job:test": "tsx src/enqueue-test-job.ts"
+    "worker": "node --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "job:test": "node --env-file-if-exists=../../.env --import tsx src/enqueue-test-job.ts"
   },
   "dependencies": {
     "@nexturn/core": "workspace:*",

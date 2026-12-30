@@ -18,7 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:generate": "pnpm --filter @nexturn/db db:generate",
-    "db:migrate": "pnpm --filter @nexturn/db db:migrate",
+    "db:migrate": "turbo run db:migrate --filter=@nexturn/db",
     "db:seed": "pnpm --filter @nexturn/db db:seed"
   },
   "devDependencies": {
